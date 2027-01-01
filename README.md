@@ -2,7 +2,8 @@
 Track spending by month and category. Built with Python, Flask and SQLite.
 
 ## Features
-Add, edit and delete expenses, monthly total, category bar chart.
+Add, edit and delete expenses, monthly total, category bar chart, CSV export.
+
 
 ## Run
     pip install -r requirements.txt
