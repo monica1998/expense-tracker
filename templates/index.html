@@ -6,6 +6,7 @@
 {% for t in totals %}
 <div>{{ t.category }}: ₹{{ "%.2f"|format(t.total) }}<div class="bar" style="width:{{ (t.total / total * 100)|round(1) }}%"></div></div>
 {% endfor %}
+<p><a href="{{ url_for('export') }}">Download CSV</a></p>
 <table>
 {% for e in rows %}
 <tr><td>{{ e.spent_on }}</td><td>{{ e.title }}<br><small>{{ e.category }}</small></td><td>₹{{ "%.2f"|format(e.amount) }}</td>

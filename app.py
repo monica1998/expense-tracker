@@ -1,3 +1,5 @@
+import csv
+import io
 import sqlite3
 from datetime import date
 from flask import Flask, g, redirect, render_template, request, url_for
@@ -76,6 +78,20 @@ def delete(expense_id):
     with db() as con:
         con.execute("DELETE FROM expenses WHERE id=?", (expense_id,))
     return redirect(url_for("index", month=request.form.get("month")))
+
+@app.route("/export")
+def export():
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(["Date", "Name", "Category", "Amount"])
+    for e in db().execute("SELECT * FROM expenses ORDER BY spent_on"):
+        title = e["title"]
+        if title.startswith(("=", "+", "-", "@")):
+            title = "'" + title  # stop Excel running it as a formula
+        writer.writerow([e["spent_on"], title, e["category"], e["amount"]])
+    return out.getvalue(), {"Content-Type": "text/csv; charset=utf-8",
+                            "Content-Disposition": "attachment; filename=expenses.csv"}
+
 
 
 if __name__ == "__main__":
