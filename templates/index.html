@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="entry" method="post">{% set row = none %}{% include "fields.html" %}<button>Add expense</button></form>
+<form method="get"><p><label>Month <input type="month" name="month" value="{{ month }}"></label> <button>Show</button></p></form>
+<p class="total">₹{{ "%.2f"|format(total) }}</p>
+{% for t in totals %}
+<div>{{ t.category }}: ₹{{ "%.2f"|format(t.total) }}<div class="bar" style="width:{{ (t.total / total * 100)|round(1) }}%"></div></div>
+{% endfor %}
+<table>
+{% for e in rows %}
+<tr><td>{{ e.spent_on }}</td><td>{{ e.title }}<br><small>{{ e.category }}</small></td><td>₹{{ "%.2f"|format(e.amount) }}</td>
+<td><a href="{{ url_for('edit', expense_id=e.id) }}">Edit</a>
+<form method="post" action="{{ url_for('delete', expense_id=e.id) }}"><input type="hidden" name="month" value="{{ month }}"><button>Delete</button></form></td></tr>
+{% else %}
+<tr><td>No expenses this month. Add your first one above.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

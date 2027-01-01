@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Expense Tracker</title>
+<style>
+:root{--bg:#f3f6fb;--ink:#17233d;--card:#fff;--line:#ccd6e8;--accent:#2447c5}
+@media (prefers-color-scheme:dark){:root{--bg:#10172a;--ink:#e8edf8;--card:#19233b;--line:#34425f;--accent:#8aa2ff;color-scheme:dark}}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:auto;padding:1rem}
+form.entry{display:flex;flex-wrap:wrap;gap:.5rem}
+input,select,button{font:inherit;padding:.4rem;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+button{cursor:pointer;color:var(--accent)}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:.5rem .25rem}
+td form{display:inline}a{color:var(--accent)}
+.total{font-size:2.5rem;font-weight:700;margin:.5rem 0}
+.bar{height:.7rem;background:var(--accent);border-radius:2px}
+</style>
+</head>
+<body>
+<h1>Student Expense Tracker</h1>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% block content %}{% endblock %}
+</body>
+</html>

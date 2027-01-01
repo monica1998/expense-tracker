@@ -1,0 +1,6 @@
+<input name="title" placeholder="What did you buy?" aria-label="Name" required value="{{ row.title if row else '' }}">
+<input name="amount" type="number" step="0.01" min="0.01" placeholder="Amount (₹)" aria-label="Amount" required value="{{ row.amount if row else '' }}">
+<select name="category" aria-label="Category">
+{% for c in categories %}<option {% if row and row.category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+</select>
+<input name="spent_on" type="date" aria-label="Date" required value="{{ row.spent_on if row else today }}">
